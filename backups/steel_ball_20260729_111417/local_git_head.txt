@@ -1,0 +1,10 @@
+﻿commit febb69e819eb29874ea80dbb124a6f93cb62c048 (HEAD -> master, origin/master, origin/HEAD)
+Author: Felix <cleverlijiale@163.com>
+Date:   Sun Jul 26 04:56:47 2026 +0000
+
+    update README.md.
+    
+    Signed-off-by: Felix <cleverlijiale@163.com>
+
+ README.md | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)

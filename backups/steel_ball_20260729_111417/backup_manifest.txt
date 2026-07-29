@@ -1,0 +1,15 @@
+﻿Backup timestamp: 2026-07-29 11:14:17 Asia/Shanghai
+Scope: full local repository plus deployed MaixCAM2 runtime snapshot
+Local archive: local_repository_full.tar.gz
+Device archive: maixcam2_deployed_snapshot.tar.gz
+Device state: device_state.txt
+Device journal: device_journal_last500.txt
+No application parameters, source files, models, or services were modified while creating this backup.
+
+Archive sizes:
+local_repository_full.tar.gz = 939359412 bytes
+maixcam2_deployed_snapshot.tar.gz = 4947099 bytes
+
+SHA256:
+1453411487911A76FEC83D8B8204FACEEFE1CF4075E6D4AA07C25C95767F3ABA  local_repository_full.tar.gz
+84AEF468014D1E9B25CB4E9935654704B5BDCA6E157C4F1C31B624BBE4C73FDC  maixcam2_deployed_snapshot.tar.gz

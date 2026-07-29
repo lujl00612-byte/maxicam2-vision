@@ -1,0 +1,9 @@
+# big Blender synth sources are shared out-of-band (too large for git), not here
+data/synth_v2/
+data/synth_v3/
+data/synth_mid/
+# cruft
+__pycache__/
+*.pyc
+preview.jpg
+.DS_Store
