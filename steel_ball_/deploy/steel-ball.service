@@ -1,0 +1,15 @@
+[Unit]
+Description=MaixCAM2 steel-ball vision tracker
+After=network.target
+Conflicts=launcher.service
+
+[Service]
+Type=simple
+WorkingDirectory=/root/steel_ball_
+Environment=LD_LIBRARY_PATH=/usr/local/lib:/usr/lib:/opt/lib:/opt/usr/lib:/soc/lib
+ExecStart=/usr/local/bin/python3 -u /root/steel_ball_/main.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,8 @@
+id: ball_v7
+name: ballv7
+version: 1.0.0
+author: l
+icon: app.png
+desc: steel-ball detect v7 (field-trained, yolo26 1024)
+files:
+  - main.py

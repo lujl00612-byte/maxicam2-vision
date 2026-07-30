@@ -1,0 +1,84 @@
+2026-07-29T11:15:29,464079092+08:00
+maixcam2-1b3f
+Linux maixcam2-1b3f 4.19.125 #1 SMP PREEMPT Fri May 29 09:51:09 CST 2026 aarch64 aarch64 aarch64 GNU/Linux
+
+=== service ===
+enabled
+active
+MainPID=5170
+NRestarts=0
+FragmentPath=/etc/systemd/system/steel-ball.service
+ActiveEnterTimestamp=Wed 2026-07-29 11:05:55 CST
+# /etc/systemd/system/steel-ball.service
+[Unit]
+Description=MaixCAM2 steel-ball vision tracker
+After=network.target
+Conflicts=launcher.service
+
+[Service]
+Type=simple
+WorkingDirectory=/root/steel_ball_
+Environment=LD_LIBRARY_PATH=/usr/local/lib:/usr/lib:/opt/lib:/opt/usr/lib:/soc/lib
+ExecStart=/usr/local/bin/python3 -u /root/steel_ball_/main.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
+
+=== launcher ===
+disabled
+inactive
+
+=== process ===
+    PID %CPU %MEM     ELAPSED CMD
+   5170  127 11.6       09:35 /usr/local/bin/python3 -u /root/steel_ball_/main.py
+
+=== network ===
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+4: usb0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    inet 10.200.153.1/24 scope global usb0
+       valid_lft forever preferred_lft forever
+5: usb1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    inet 10.200.154.1/24 scope global usb1
+       valid_lft forever preferred_lft forever
+ESTAB 0      0       10.200.154.1:47852 10.200.154.101:1347 users:(("python3",pid=5170,fd=34))
+
+=== deployed config ===
+20:MODEL = "/root/models/ball_v5_1024.mud"
+25:CAM_W = 640
+26:CAM_H = 480
+27:CAM_FPS = 60
+28:CAM_BUFFERS = 1
+29:CAM_EXPOSURE_US = 1000
+32:CAM_ISO = 65536
+35:ENABLE_UART = False
+39:ENABLE_VOFA = True
+40:VOFA_SERVER_IPS = ("10.200.154.101", "10.200.154.100")
+41:VOFA_SERVER_PORT = 1347
+42:VOFA_IMAGE_ID = 0
+43:VOFA_JPEG_QUALITY = 80
+44:VOFA_SEND_EVERY = 1
+45:VOFA_RETRY_EVERY = 60
+46:VOFA_SEND_TIMEOUT_S = 0.02
+52:CONF_TH = 0.20
+56:IOU_TH = 0.7
+67:CONFIRM_HITS = 2     # hits before a track is drawn (rejects 1-frame strays)
+68:COAST_MAX = 2        # short coast reduces visible trailing on fast-moving balls
+69:MATCH_DIST = 55      # px; center distance that still counts as "the same ball"
+70:EMA_ALPHA = 0.8      # follow new measurements faster to reduce tracking lag
+72:UART_DEV = "/dev/ttyS4"
+73:UART_BAUD = 9600
+
+=== hashes ===
+403309dfe99be2963fe3a95bc8985e7dab686db5bf2e68d1ef8e441f29e4153e  /root/steel_ball_/main.py
+b50854ce1147dc19a584b0825ab18807f4ea903f690ac89baf020664b3ac6547  /root/models/ball_v5_1024.mud
+9b3cca2ff36eb10a8f0376fec1c64bff0ac433813d2963cf23236b228e648bad  /root/models/ball_v5_1024_npu.axmodel
+c3bfe8f3603b6358a7e44b20afbfefd21de3335b5bc1dfdc00b8ab252a734b55  /root/models/ball_v5_1024_vnpu.axmodel
+608525932e105f7b7119fea5626e7293ca4c46f1e5d170530f59c879bfab4171  /etc/systemd/system/steel-ball.service
+
+=== storage ===
+Filesystem       Size  Used Avail Use% Mounted on
+/dev/mmcblk0p17   57G   11G   47G  18% /

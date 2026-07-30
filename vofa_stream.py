@@ -22,7 +22,7 @@ import struct
 WIFI_SSID     = "你的WiFi名称"        # 已在设备"设置"应用连过网可不填
 WIFI_PASSWORD = "你的WiFi密码"
 
-SERVER_IP   = "192.168.1.100"        # 运行 VOFA+ 的电脑 IP (cmd 里 ipconfig 查看)
+SERVER_IP   = "10.200.154.100"        # 运行 VOFA+ 的电脑 IP (当前为 USB NCM 直连地址)
 SERVER_PORT = 1347                   # VOFA+ TCP服务器 监听端口
 
 ENGINE = "justfloat"                 # "justfloat" 或 "firewater", 必须与 VOFA+ 所选协议引擎一致
@@ -30,7 +30,7 @@ ENGINE = "justfloat"                 # "justfloat" 或 "firewater", 必须与 VO
 CAM_W, CAM_H   = 640, 480            # 采集分辨率, 图传卡顿可降为 320x240
 JPEG_QUALITY   = 80                  # JPEG 压缩质量 1~100, 越大越清晰、带宽越高
 IMG_ID         = 0                   # VOFA+ 图片通道 ID
-SHOW_ON_SCREEN = True                # 是否在设备屏幕上同步预览
+SHOW_ON_SCREEN = False               # SSH/后台运行时关闭，避免与设备桌面争用显示输出
 # ===============================================================
 
 FMT_JPG = 27                         # VOFA+ ImgFormat 枚举: Format_JPG = 27
